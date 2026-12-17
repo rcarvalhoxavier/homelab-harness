@@ -10,6 +10,8 @@ description: >
   "set up Jellyfin in a new LXC", "open port 443 to the proxy". For operational changes that
   need no code this replaces brainstorming. Not for questions about past changes (llm-wiki
   QUERY) and not for writing code (superpowers, which hands over here to deploy).
+metadata:
+  internal: true
 ---
 
 # Infrastructure change

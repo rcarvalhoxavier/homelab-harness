@@ -61,5 +61,13 @@ class EntrySkillTest(unittest.TestCase):
         self.assertNotIn("Claude Code", body)
 
 
+class DependentSkillsTest(unittest.TestCase):
+    def test_the_repository_bound_skills_are_internal(self):
+        for name in ("llm-wiki", "infra-change"):
+            with self.subTest(name):
+                fm = split(ROOT / ".claude/skills" / name / "SKILL.md")[0]
+                self.assertRegex(fm, r"(?m)^metadata:\n  internal: true$")
+
+
 if __name__ == "__main__":
     unittest.main()
