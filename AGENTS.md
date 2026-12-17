@@ -28,6 +28,7 @@ and follow it.
 |---|---|---|
 | `.claude/skills/llm-wiki/` | framework | How the wiki is maintained: operations, provenance, trust, formats |
 | `.claude/skills/infra-change/` | framework | How an infrastructure change is planned, run and recorded |
+| `skills/homelab-harness/` | framework | Entry skill for skill directories: explains the harness and sets up a copy; inert inside a checkout |
 | `bin/`, `lib/` | framework | Tools: `init`, `wiki-capture`, `wiki-lint`, and the Proxmox toolkit `bin/pve-*` over `lib/pve/` (`docs/proxmox-toolkit.md`) |
 | `remote/` | framework | The forced-command dispatcher and its allowlist, installed on hosts |
 | `templates/`, `examples/` | framework | Seed files for `bin/init`; a fictional example wiki and `examples/local/`, an example toolkit extension |

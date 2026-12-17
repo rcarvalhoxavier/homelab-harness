@@ -97,6 +97,9 @@ class AgentsGuideTest(unittest.TestCase):
     def test_other_agents_learn_where_a_skill_lives(self):
         self.assertIn("`.claude/skills/<name>/SKILL.md`", (ROOT / "AGENTS.md").read_text())
 
+    def test_the_map_lists_the_entry_skill(self):
+        self.assertIn("| `skills/homelab-harness/` | framework |", (ROOT / "AGENTS.md").read_text())
+
     def test_superpowers_is_optional_in_the_routing(self):
         guide = (ROOT / "AGENTS.md").read_text()
         self.assertIn("superpowers, if installed", guide)
