@@ -10,7 +10,7 @@ description: >
   stale pages; or lint the wiki. Also for wiki, knowledge-base or Obsidian requests about this
   repository's wiki; not for unrelated note-taking.
 metadata:
-  internal: true
+  internal: "true"
 ---
 
 # LLM Wiki for self-hosted infrastructure

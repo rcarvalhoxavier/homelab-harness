@@ -60,13 +60,28 @@ class EntrySkillTest(unittest.TestCase):
         self.assertNotRegex(body, r"\b(ssh|pct|qm|pvesh) ")
         self.assertNotIn("Claude Code", body)
 
+    def test_init_runs_with_the_readers_answers(self):
+        body = split(ENTRY)[1]
+        self.assertIn("bin/init --hooks --mode <mode> --exposure <exposure> --language <language>", body)
+
+    def test_an_old_bash_only_warns_about_the_toolkit(self):
+        before = " ".join(split(ENTRY)[1].split(CLONE)[0].split())
+        self.assertIn("bash --version", before)
+        toolkit = before[before.index("Bash 4.4"):].split(". ")[0]
+        self.assertIn("warn", toolkit)
+        self.assertNotIn("stop", toolkit)
+
+    def test_outside_a_repository_it_goes_on_to_the_setup(self):
+        before = " ".join(split(ENTRY)[1].split(CLONE)[0].split())
+        self.assertIn("If it fails, or the root lacks either file, continue to step 2", before)
+
 
 class DependentSkillsTest(unittest.TestCase):
     def test_the_repository_bound_skills_are_internal(self):
         for name in ("llm-wiki", "infra-change"):
             with self.subTest(name):
                 fm = split(ROOT / ".claude/skills" / name / "SKILL.md")[0]
-                self.assertRegex(fm, r"(?m)^metadata:\n  internal: true$")
+                self.assertRegex(fm, r'(?m)^metadata:\n  internal: "true"$')
 
 
 if __name__ == "__main__":

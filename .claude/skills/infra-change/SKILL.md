@@ -11,7 +11,7 @@ description: >
   need no code this replaces brainstorming. Not for questions about past changes (llm-wiki
   QUERY) and not for writing code (superpowers, which hands over here to deploy).
 metadata:
-  internal: true
+  internal: "true"
 ---
 
 # Infrastructure change
