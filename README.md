@@ -1,9 +1,10 @@
 # homelab-harness
 
-A template for documenting, and safely changing, a self-hosted environment with an AI agent as
-the maintainer. The wiki covers anything whose state you can capture as text: Proxmox nodes,
-Raspberry Pis, NAS boxes, network gear and the services on top. The bundled toolkit adds
-read-only collectors and guarded changes for Proxmox VE.
+Let your AI agent document and safely change your homelab. It keeps a wiki of what runs where,
+citing evidence captured from your machines, and changes nothing without a plan you approved.
+The wiki covers anything whose state you can capture as text: Proxmox nodes, Raspberry Pis, NAS
+boxes, network gear and the services on top. The bundled toolkit adds read-only collectors and
+guarded changes for Proxmox VE.
 
 ```text
 you>    Is the Pi-hole pair actually redundant?
@@ -47,6 +48,7 @@ them.
 
 | Path | What |
 |---|---|
+| `skills/homelab-harness/` | Entry skill for skill directories: sets up your copy of the template |
 | `.claude/skills/llm-wiki/` | The wiki method: capture, ingest, query, diagnose, lint |
 | `.claude/skills/infra-change/` | Plan, run and record an infrastructure change |
 | `bin/init` | Creates your `wiki/` and `.claude/rules/local.md` from `templates/`; never overwrites |
@@ -79,6 +81,20 @@ Install it once for each agent you use:
 - Claude Code: `/plugin install superpowers@claude-plugins-official`
 - Codex, Cursor, Gemini CLI and others: see its
   [installation guide](https://github.com/obra/superpowers#installation).
+
+## Install as a skill
+
+If you found this in a skill directory, install the entry skill globally and ask your agent to
+set up homelab-harness:
+
+```bash
+npx skills add rcarvalhoxavier/homelab-harness -g
+```
+
+Or copy `skills/homelab-harness/` into your agent's skills folder. The wiki and change skills
+need the template's tools, so they do not work on their own: the entry skill sets up a full copy
+of the template the way Path 1 below does, asking before each command, and then offers to remove
+itself.
 
 ## Getting started
 

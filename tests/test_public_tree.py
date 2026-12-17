@@ -34,6 +34,21 @@ class ReadmeTest(unittest.TestCase):
         opening = readme().split("```")[0]
         self.assertIn("Proxmox VE", opening)
 
+    def test_the_opening_speaks_to_a_homelab_owner(self):
+        opening = " ".join(readme().split("```")[0].split())
+        self.assertIn("your homelab", opening)
+        self.assertIn("AI agent", opening)
+
+    def test_the_readme_shows_how_to_install_it_as_a_skill(self):
+        text = readme()
+        self.assertLess(text.index("## Install as a skill"), text.index("## Getting started"))
+        section = text.split("## Install as a skill")[1].split("\n## ")[0]
+        self.assertIn("npx skills add rcarvalhoxavier/homelab-harness -g", section)
+        self.assertIn("skills/homelab-harness/", section)
+
+    def test_whats_inside_lists_the_entry_skill(self):
+        self.assertIn("| `skills/homelab-harness/` |", readme().split("## What's inside")[1])
+
     def test_the_toolkit_row_counts_the_tools_in_bin(self):
         self.assertEqual(len(list((ROOT / "bin").glob("pve-*"))), 13)
         self.assertIn("five read-only tools", readme())
